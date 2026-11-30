@@ -79,7 +79,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .section{padding:112px 6vw}
   .media-heading,.intro-layout{margin-bottom:8px}
 }
-.hero,.page-hero{background:linear-gradient(180deg,var(--lk-tint) 0%,#fff 100%)}
+.page-hero{background:linear-gradient(180deg,var(--lk-tint) 0%,#fff 100%)}
+.hero{background:#eef4f0}
 .hero-atmosphere{background:transparent}
 .home-product-capture,.use-cases{background:var(--lk-cream)}
 .evidence-band{background:#fff;border:0}
