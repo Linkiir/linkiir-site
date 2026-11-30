@@ -20,7 +20,7 @@ const cx=(left+right)/2,cy=small?248:h*.5+15,rx=Math.min(span*.17,112),ry=rx*.8;
 function curve(a,b,c,d,u){const v=1-u;return [v*v*v*a[0]+3*v*v*u*b[0]+3*v*u*u*c[0]+u*u*u*d[0],v*v*v*a[1]+3*v*v*u*b[1]+3*v*u*u*c[1]+u*u*u*d[1]]}
 const rowGap=small?78:90;
 const sources=[['Hospitals','ADT · HL7'],['Laboratories','Results · HL7'],['Medical devices','Readings · API']];
-const destinations=[['EHR / EMR','Clinical records'],['Care teams','Clinical applications'],['Analytics & AI','Data platforms']];
+const destinations=[['EHR / EMR','Clinical records'],['Care teams','Clinical applications'],['Analytics','Data platforms']];
 for(let i=0;i<3;i++){
  const y=cy+(i-1)*rowGap;
  const routes=[[[left+boxW,y],[cx-rx*.65,y],[cx-rx*.7,cy],[cx-30,cy]],[[cx+30,cy],[cx+rx*.7,cy],[cx+rx*.65,y],[right-boxW,y]]];
@@ -41,7 +41,7 @@ function layerFrame(){ctx.clearRect(0,0,w,h);const compact=w<600;const cx=w*.50,
 const phase=(t*.18+i*.21)%1;const px=phase<.5?cx-rx+phase*2*rx:cx+(phase-.5)*2*rx;const py=phase<.5?y+phase*2*ry:y+ry-(phase-.5)*2*ry;ctx.beginPath();ctx.arc(px,py,active?4:2.5,0,Math.PI*2);ctx.fillStyle=active?'#ececec':'#838383';ctx.fill();}
 // Paint labels after every plane so later planes cannot cover earlier text.
 for(let i=0;i<4;i++){const active=i===layer;const y=cy+(i-1.5)*h*(compact?.19:.13)+Math.sin(t*.65+i*.5)*4;const label=`0${i+1} / ${names[i]}`;ctx.font=`${w<380?10:12}px Arial`;const labelWidth=ctx.measureText(label).width+18;ctx.fillStyle=active?'#244f46':'#edf3ef';ctx.fillRect(cx-labelWidth/2,y-10,labelWidth,22);ctx.fillStyle=active?'#ffffff':'#354f42';ctx.textAlign='center';ctx.fillText(label,cx,y+5);}
-ctx.fillStyle='#6b6b6b';ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText('HL7 · FHIR · X12 · APIs',cx,24);ctx.fillText('CLINICAL · ANALYTICS · AI',cx,h-15);
+ctx.fillStyle='#6b6b6b';ctx.font='11px Arial';ctx.textAlign='center';ctx.fillText('HL7 · FHIR · X12 · APIs',cx,24);ctx.fillText('CLINICAL · ANALYTICS · PARTNERS',cx,h-15);
 }
 function frame(now){const dt=Math.min((now-last)/1000||0,.05);last=now;if(!paused&&!document.hidden&&visible)t+=dt;if(visible){if(hero)heroFrame();else layerFrame()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 });

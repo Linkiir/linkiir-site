@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://linkiir.com/</loc></url>
-<url><loc>https://linkiir.com/ai/</loc></url>
 <url><loc>https://linkiir.com/alternatives/</loc></url>
 <url><loc>https://linkiir.com/contact/</loc></url>
 <url><loc>https://linkiir.com/healthcare-integration-engine/</loc></url>
@@ -10,4 +9,12 @@
 <url><loc>https://linkiir.com/product/</loc></url>
 <url><loc>https://linkiir.com/resources/</loc></url>
 <url><loc>https://linkiir.com/sandbox/</loc></url>
+<url><loc>https://linkiir.com/use-cases/</loc></url>
+<url><loc>https://linkiir.com/migration/</loc></url>
+<url><loc>https://linkiir.com/security/</loc></url>
+<url><loc>https://linkiir.com/get-started/</loc></url>
+<url><loc>https://linkiir.com/insights/</loc></url>
+<url><loc>https://linkiir.com/insights/most-expensive-habit/</loc></url>
+<url><loc>https://linkiir.com/insights/migrate-without-a-rewrite/</loc></url>
+<url><loc>https://linkiir.com/standards/</loc></url>
 </urlset>

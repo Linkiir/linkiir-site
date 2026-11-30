@@ -33,3 +33,13 @@ After publishing, verify the domain in Google Search Console, submit https://lin
 ## Mobile layer-animation repair
 
 Changed the Inside Linkiir Grid animation panel to natural-height rows on mobile, separating the canvas, layer controls and footnote. Compact canvas planes have more vertical separation and all labels are painted after the geometry on opaque backgrounds. Mobile layer selection shows the matching description without scroll-observer overrides; desktop retains the scroll-driven journey. Visual browser verification remains unavailable.
+
+
+## Publishing on Insights
+
+Blog posts, news and guides live at `/insights/`.
+
+1. Copy the folder `insights/post-template` and rename it (for example `insights/new-adapter-release`).
+2. Edit the new `index.html`: title, meta description, date and body. Replace `post-template` with the new folder name, and change `noindex,nofollow` to `index,follow`.
+3. In `insights/index.html`, copy one `POST CARD` block to the top of the list and update it. Set `data-type` to `blog`, `news` or `guide`. The filter counts update on their own.
+4. Add the new address to `sitemap.xml`.

@@ -51,7 +51,7 @@
         .then(function (res) {
           if (res.ok && res.j && res.j.success === true) {
             form.reset();
-            say('ok', form.hasAttribute('data-sandbox-request') ? '<strong>Your sandbox request has been received.</strong> Linkiir will follow up with access and setup details. Your sandbox has not been provisioned by this form.' : '<strong>Thank you, that reached us.</strong> The Linkiir team will follow up using the contact details you provided.');
+            say('ok', form.hasAttribute('data-sandbox-request') ? '<strong>Your free trial request has been received.</strong> Linkiir will follow up with access and setup details.' : '<strong>Thank you, that reached us.</strong> The Linkiir team will follow up using the contact details you provided.');
             if (typeof window.gtag === 'function') {
               window.gtag('event', 'conversion', {
                 send_to: 'AW-18360438570/2asFCUit--McEKqe-LJE',

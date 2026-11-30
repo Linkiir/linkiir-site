@@ -245,7 +245,6 @@ window.LK_ADAPTERS = [
   /* ---------------- Legacy engines (migration) ---------------- */
   { n: 'Rhapsody',                      v: 'rhapsody',          c: 'eng',  s: 'GA',      i: 1, o: 1, h: 1, f: 1, x: 1, d: 1, a: 1, k: 0 },
   { n: 'Mirth Connect · NextGen Connect', v: 'mirth',           c: 'eng',  s: 'Beta',      i: 1, o: 1, h: 1, f: 1, x: 1, d: 1, a: 1, k: 0 },
-  { n: 'Iguana',                        v: 'iguana',            c: 'eng',  s: 'Beta',      i: 1, o: 1, h: 1, f: 1, x: 1, d: 1, a: 1, k: 0 },
   { n: 'Cloverleaf',                    v: 'cloverleaf',        c: 'eng',  s: 'Beta',      i: 1, o: 1, h: 1, f: 0, x: 1, d: 1, a: 0, k: 0 },
   { n: 'Corepoint',                     v: 'corepoint',         c: 'eng',  s: 'Beta',      i: 1, o: 1, h: 1, f: 1, x: 1, d: 1, a: 1, k: 0 },
   { n: 'Microsoft BizTalk',             v: 'biztalk',           c: 'eng',  s: 'Beta',      i: 1, o: 1, h: 1, f: 0, x: 1, d: 1, a: 1, k: 0 },
