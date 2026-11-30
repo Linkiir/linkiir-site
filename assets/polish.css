@@ -49,6 +49,7 @@ code,pre,.message-sample code,.journey-payload pre{font-family:'Courier New',Cou
 .site-header,.home .site-header,.home .site-header.scrolled{
   height:76px;background:rgba(255,255,255,.9);color:var(--lk-ink);
   border-bottom:1px solid rgba(15,42,37,.07);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.home .site-header:not(.scrolled),.home .site-header.scrolled{background:#fff}
 .site-header nav a{font-weight:500;color:var(--lk-ink);opacity:.82;transition:opacity .2s,color .2s}
 .site-header nav a:hover,.site-header nav a[aria-current]{opacity:1;color:var(--lk-brand)}
 
