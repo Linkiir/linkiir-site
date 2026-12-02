@@ -54,7 +54,7 @@
             say('ok', form.hasAttribute('data-sandbox-request') ? '<strong>Your free trial request has been received.</strong> Linkiir will follow up with access and setup details.' : '<strong>Thank you, that reached us.</strong> The Linkiir team will follow up using the contact details you provided.');
             if (typeof window.gtag === 'function') {
               window.gtag('event', 'conversion', {
-                send_to: 'AW-18360438570/2asFCUit--McEKqe-LJE',
+                send_to: 'AW-18360438570/2asFCJit--McEKqe-LJE',
                 value: 1.0,
                 currency: 'CAD'
               });

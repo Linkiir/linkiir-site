@@ -42,7 +42,7 @@ for (const sandbox of [false, true]) {
     assert.equal(h.events.length, 1);
     const [name, type, payload] = h.events[0];
     assert.equal(name, 'event'); assert.equal(type, 'conversion');
-    assert.equal(payload.send_to, 'AW-18360438570/2asFCUit--McEKqe-LJE');
+    assert.equal(payload.send_to, 'AW-18360438570/2asFCJit--McEKqe-LJE');
     assert.equal(payload.value, 1.0); assert.equal(payload.currency, 'CAD');
     assert.equal(h.button.disabled, false);
     assert.equal(h.form.resets, 1);
@@ -110,7 +110,7 @@ for (const landing of ['hl7-fhir-integration', 'healthcare-integration-engine'])
       h.requests[0].resolve(response(true, true));
       await flush();
       assert.equal(h.events.length, 1);
-      assert.equal(h.events[0][2].send_to, 'AW-18360438570/2asFCUit--McEKqe-LJE');
+      assert.equal(h.events[0][2].send_to, 'AW-18360438570/2asFCJit--McEKqe-LJE');
     });
   }
 }
