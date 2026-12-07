@@ -58,6 +58,11 @@
                 value: 1.0,
                 currency: 'CAD'
               });
+              // GA4 only. Never add field values here: no form contents go to analytics.
+              window.gtag('event', 'generate_lead', {
+                send_to: 'G-NSWLR4SZBH',
+                form_type: form.hasAttribute('data-sandbox-request') ? 'sandbox' : 'contact_demo'
+              });
             }
           } else {
             say('err', 'That did not send. Please email <a href="mailto:sales@linkiir.com">sales@linkiir.com</a> and we will pick it up from there.');

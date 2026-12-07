@@ -28,6 +28,14 @@ function setup(sandbox = false, url = 'https://linkiir.com/contact/') {
   });
   return { form, button, status, events, requests, submit: () => submit({ preventDefault() {} }) };
 }
+const ADS_LABEL = 'AW-18360438570/2asFCJit--McEKqe-LJE';
+// One confirmed submission = the Ads conversion, then one GA4 lead carrying nothing but its type.
+function assertLead(events, sandbox) {
+  assert.deepEqual(JSON.parse(JSON.stringify(events)), [
+    ['event', 'conversion', { send_to: ADS_LABEL, value: 1, currency: 'CAD' }],
+    ['event', 'generate_lead', { send_to: 'G-NSWLR4SZBH', form_type: sandbox ? 'sandbox' : 'contact_demo' }]
+  ]);
+}
 const response = (ok, success) => ({ ok, json: async () => ({ success }) });
 
 for (const sandbox of [false, true]) {
@@ -39,17 +47,13 @@ for (const sandbox of [false, true]) {
     assert.equal(h.events.length, 0);
     h.requests[0].resolve(response(true, true));
     await flush();
-    assert.equal(h.events.length, 1);
-    const [name, type, payload] = h.events[0];
-    assert.equal(name, 'event'); assert.equal(type, 'conversion');
-    assert.equal(payload.send_to, 'AW-18360438570/2asFCJit--McEKqe-LJE');
-    assert.equal(payload.value, 1.0); assert.equal(payload.currency, 'CAD');
+    assertLead(h.events, sandbox);
     assert.equal(h.button.disabled, false);
     assert.equal(h.form.resets, 1);
     h.submit();
     h.requests[1].resolve(response(true, true));
     await flush();
-    assert.equal(h.events.length, 2);
+    assertLead(h.events.slice(2), sandbox);
   });
 }
 
@@ -61,7 +65,7 @@ for (const [name, result] of [
   ['invalid JSON', { ok: true, json: async () => { throw Error('invalid JSON'); } }],
   ['network failure', null]
 ]) {
-  test(`${name} sends no conversion and permits retry`, async () => {
+  test(`${name} sends no conversion or lead and permits retry`, async () => {
     const h = setup(); h.submit();
     if (result) h.requests[0].resolve(result);
     else h.requests[0].reject(Error('network'));
@@ -71,11 +75,11 @@ for (const [name, result] of [
     assert.equal(h.button.disabled, false);
     h.submit(); assert.equal(h.requests.length, 2);
     h.requests[1].resolve(response(true, true));
-    await flush(); assert.equal(h.events.length, 1);
+    await flush(); assertLead(h.events, false);
   });
 }
 
-test('invalid form sends neither a request nor a conversion', () => {
+test('invalid form sends no request, conversion or lead', () => {
   const h = setup(); h.form.valid = false; h.submit();
   assert.equal(h.requests.length, 0); assert.equal(h.events.length, 0);
 });
@@ -91,7 +95,9 @@ for (const route of ['contact', 'sandbox', 'hl7-fhir-integration', 'healthcare-i
     assert.equal((html.match(/gtag\('config', 'AW-18360438570'\)/g) || []).length, 1);
     assert.equal((html.match(/<script defer src="\.\.\/assets\/forms.js"><\/script>/g) || []).length, 1);
     if (route === 'contact' || route === 'sandbox') {
-      assert.match(html, /<form data-web3form[^>]*action="https:\/\/api.web3forms.com\/submit"/);
+      // form_start (GA4 enhanced measurement) reports this id as form_id.
+      assert.ok(html.includes(`<form id="${route === 'contact' ? 'contact-demo-form' : 'sandbox-form'}" data-web3form`));
+      assert.match(html, /<form [^>]*data-web3form[^>]*action="https:\/\/api.web3forms.com\/submit"/);
     }
   });
 }
@@ -109,8 +115,7 @@ for (const landing of ['hl7-fhir-integration', 'healthcare-integration-engine'])
       assert.equal(h.events.length, 0);
       h.requests[0].resolve(response(true, true));
       await flush();
-      assert.equal(h.events.length, 1);
-      assert.equal(h.events[0][2].send_to, 'AW-18360438570/2asFCJit--McEKqe-LJE');
+      assertLead(h.events, destination === 'sandbox');
     });
   }
 }
