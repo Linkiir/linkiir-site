@@ -13,17 +13,23 @@
 <section class="section dl-section"><div class="dl-grid">
 <article class="dl-card" id="windows"><h2>Windows</h2><p class="dl-req">Windows 10, 11 or Server 2016, 2019 or 2022 (x64). Administrator rights.</p>
 <div class="dl-actions"><a class="dl-btn primary" data-asset="windows" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/LinkiirSetup-1.2.0-x64.exe"><strong>Download installer</strong><span data-size>259 MB</span><span data-name>LinkiirSetup-1.2.0-x64.exe</span></a></div>
-<p>Run the installer as Administrator. It asks whether to install Kafka for you or connect to your own broker.</p>
-<a class="dl-guide" href="https://help.linkiir.com/docs/administration/installation/windows/">Windows install guide ↗</a></article>
-<article class="dl-card" id="linux"><h2>Linux</h2><p class="dl-req">x64 Linux with systemd and glibc 2.38 or later, such as Ubuntu 24.04. Root access.</p>
+<p>Run the installer as Administrator.</p>
+<a class="dl-guide" href="https://help.linkiir.com/docs/getting-started/installation/windows/">Windows install guide ↗</a></article>
+<article class="dl-card" id="linux"><h2>Linux</h2><p class="dl-req">x64 Linux with systemd and glibc 2.38 or later.</p>
+<div class="dl-cmd"><span class="dl-cmd-label">Run in a terminal</span><pre>sudo /bin/bash -c "$(curl -fsSL https://download.linkiir.com/grid-linux.sh)"</pre><button class="dl-copy" type="button" hidden>Copy</button></div>
+<p>It downloads the latest release and installs Linkiir as system services. On an older or ARM host, use Docker.</p>
+<details class="dl-files"><summary>Download the package</summary>
 <div class="dl-actions"><a class="dl-btn primary" data-asset="linux-kafka" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/linkiir-1.2.0-linux-x64-kafka.tar.gz"><strong>With bundled Kafka</strong><span data-size>267 MB</span><span data-name>linkiir-1.2.0-linux-x64-kafka.tar.gz</span></a><a class="dl-btn" data-asset="linux-external" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/linkiir-1.2.0-linux-x64-external.tar.gz"><strong>For your own Kafka broker</strong><span data-size>88 MB</span><span data-name>linkiir-1.2.0-linux-x64-external.tar.gz</span></a></div>
-<p>Unpack the file and run <code>sudo ./install.sh</code>. On an older or ARM host, use Docker.</p>
-<a class="dl-guide" href="https://help.linkiir.com/docs/administration/installation/linux/">Linux install guide ↗</a></article>
+<p>Unpack the file and run <code>sudo ./install.sh</code>.</p></details>
+<a class="dl-guide" href="https://help.linkiir.com/docs/getting-started/installation/linux/">Linux install guide ↗</a></article>
 <article class="dl-card" id="docker"><h2>Docker</h2><p class="dl-req">Docker with the Compose plugin, on Linux, macOS or Windows.</p>
+<div class="dl-cmd"><span class="dl-cmd-label">Run in a terminal</span><pre>/bin/bash -c "$(curl -fsSL https://download.linkiir.com/grid-docker.sh)"</pre><button class="dl-copy" type="button" hidden>Copy</button></div>
+<p>It downloads and installs the latest release for your processor. On Windows, run it in a WSL terminal.</p>
+<details class="dl-files"><summary>Download the package</summary>
 <fieldset class="dl-arch"><legend>Processor</legend><label><input type="radio" name="docker-arch" value="amd64" checked>Intel / AMD</label><label><input type="radio" name="docker-arch" value="arm64">ARM</label></fieldset>
 <div class="dl-actions"><a class="dl-btn primary" data-asset="docker-kafka-amd64" data-arch="amd64" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/linkiir-1.2.0-linux-docker-kafka-amd64.tar.gz"><strong>With bundled Kafka</strong><span data-size>369 MB</span><span data-name>linkiir-1.2.0-linux-docker-kafka-amd64.tar.gz</span></a><a class="dl-btn primary" data-asset="docker-kafka-arm64" data-arch="arm64" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/linkiir-1.2.0-linux-docker-kafka-arm64.tar.gz"><strong>With bundled Kafka</strong><span data-size>363 MB</span><span data-name>linkiir-1.2.0-linux-docker-kafka-arm64.tar.gz</span></a><a class="dl-btn" data-asset="docker-external-amd64" data-arch="amd64" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/linkiir-1.2.0-linux-docker-external-amd64.tar.gz"><strong>For your own Kafka broker</strong><span data-size>142 MB</span><span data-name>linkiir-1.2.0-linux-docker-external-amd64.tar.gz</span></a><a class="dl-btn" data-asset="docker-external-arm64" data-arch="arm64" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/linkiir-1.2.0-linux-docker-external-arm64.tar.gz"><strong>For your own Kafka broker</strong><span data-size>137 MB</span><span data-name>linkiir-1.2.0-linux-docker-external-arm64.tar.gz</span></a></div>
-<p>Unpack the file and run <code>./scripts/linkiirctl install</code>. Apple silicon Macs use ARM.</p>
-<a class="dl-guide" href="https://help.linkiir.com/docs/administration/installation/">Install guides ↗</a></article>
+<p>Unpack the file and run <code>./scripts/linkiirctl install</code>. Apple silicon Macs use ARM.</p></details>
+<a class="dl-guide" href="https://help.linkiir.com/docs/getting-started/installation/">Install guides ↗</a></article>
 </div></section>
 <section class="section dl-section"><div class="dl-more">
 <div class="dl-panel"><h2>Check your download</h2><p>Each release publishes SHA-256 checksums for all its files. Download <a data-asset="sums" href="https://github.com/Linkiir/linkiir-releases/releases/download/v1.2.0/SHA256SUMS">SHA256SUMS</a> into the same folder, then run:</p>

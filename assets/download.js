@@ -62,10 +62,30 @@
       .catch(() => {});
   }
 
+  // Copy buttons ship hidden, so the page shows none where they can't work.
+  function initCopy(root) {
+    if (!navigator.clipboard || !window.isSecureContext) return;
+    root.querySelectorAll('.dl-cmd').forEach(block => {
+      const button = block.querySelector('.dl-copy');
+      const command = block.querySelector('pre');
+      if (!button || !command) return;
+      let timer;
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        navigator.clipboard.writeText(command.textContent.trim()).then(() => {
+          button.textContent = 'Copied';
+          clearTimeout(timer);
+          timer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+        }).catch(() => {});
+      });
+    });
+  }
+
   function init() {
     const root = document.querySelector('[data-downloads]');
     if (!root) return;
     preselectArch(root);
+    initCopy(root);
     fetch(API, { headers: { Accept: 'application/vnd.github+json' } })
       .then(res => { if (!res.ok) throw new Error(`GitHub API ${res.status}`); return res.json(); })
       .then(release => { if (release && release.tag_name && Array.isArray(release.assets)) render(root, release); })
